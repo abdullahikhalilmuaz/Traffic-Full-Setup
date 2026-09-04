@@ -1,0 +1,19 @@
+/* ===================================
+   VEHICLE CHART
+=================================== */
+
+/* was: flex items-center justify-center h-[240px] text-muted italic */
+.vehicle-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  color: var(--color-muted, #64748b);
+  font-style: italic;
+}
+
+/* was: text-foreground ml-2 (inline in the Legend formatter) */
+.vehicle-chart-legend-item {
+  color: var(--color-foreground, #e2e8f0);
+  margin-left: 0.5rem;
+}

@@ -1,0 +1,25 @@
+/* Add to your existing analysis stylesheet */
+
+.progress-bar-track {
+  width: 100%;
+  max-width: 320px;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px auto 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}

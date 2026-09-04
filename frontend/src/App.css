@@ -1,0 +1,133 @@
+/* src/index.css - Plain CSS Version */
+
+/* ===== 1. CSS Variables (Theme Customizations) ===== */
+:root {
+  --color-background: #040710;
+  --color-foreground: #e2e8f0;
+
+  --color-card: #0a0f1e;
+  --color-card-hover: #11182a;
+  --color-border: #1e293b;
+  --color-input: #1e293b;
+
+  --color-primary: #1fd655;
+  --color-primary-foreground: #040710;
+  --color-primary-blue: #1e90ff;
+
+  --color-muted: #64748b;
+
+  --color-traffic-high: #ef4444;
+  --color-traffic-moderate: #f97316;
+  --color-traffic-low: #1fd655;
+
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-mono: "JetBrains Mono", "monospace";
+}
+
+/* ===== 2. Base Reset (global only, nothing component-specific) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: block;
+  place-items: unset;
+  text-align: left;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-image:
+    radial-gradient(at 0% 0%, rgba(10, 15, 30, 0.5) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 24, 40, 0.4) 0px, transparent 50%);
+}
+
+/* ===== 3. Generic reusable utilities that dashboard.css doesn't own ===== */
+
+.bg-background {
+  background-color: var(--color-background);
+}
+
+.bg-card {
+  background-color: var(--color-card);
+}
+
+.bg-card-hover {
+  background-color: var(--color-card-hover);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.text-foreground {
+  color: var(--color-foreground);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-traffic-high {
+  color: var(--color-traffic-high);
+}
+
+.text-traffic-moderate {
+  color: var(--color-traffic-moderate);
+}
+
+.text-traffic-low {
+  color: var(--color-traffic-low);
+}
+
+.border-border {
+  border: 1px solid var(--color-border);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+
+/* ===== 4. Optional: dark mode support ===== */
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Override for light mode if needed */
+  }
+}

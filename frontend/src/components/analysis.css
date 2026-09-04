@@ -1,0 +1,200 @@
+/* ===================================
+   ANALYSIS PAGE
+=================================== */
+
+/* was: space-y-8 */
+.analysis-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* was: pb-6 border-b border-border */
+.analysis-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border, #1e293b);
+}
+
+/* was: text-4xl font-extrabold text-white tracking-tighter
+   flex items-center gap-3 */
+.analysis-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.analysis-title-icon {
+  color: var(--color-primary, #1fd655);
+}
+
+/* was: text-muted text-lg mt-1 */
+.analysis-subtitle {
+  color: var(--color-muted, #64748b);
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+}
+
+/* was: max-w-3xl mx-auto dashboard-card p-10 mt-10 */
+.analysis-upload-card {
+  max-width: 48rem;
+  margin: 2.5rem auto 0;
+  padding: 2.5rem;
+}
+
+/* was: mt-8 text-center */
+.analysis-run-wrapper {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* was: text-lg px-10 py-4 (on top of btn-primary) */
+.analysis-run-button {
+  font-size: 1.125rem;
+  padding: 1rem 2.5rem;
+}
+
+/* was: size-6 */
+.analysis-run-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ===== Loading state ===== */
+/* was: flex flex-col items-center justify-center pt-20
+   text-center space-y-4 */
+.analysis-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+/* was: size-16 text-primary animate-spin */
+.analysis-loading-spinner {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-primary, #1fd655);
+  animation: analysis-spin 1s linear infinite;
+}
+
+@keyframes analysis-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analysis-loading-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.analysis-loading-subtitle {
+  color: var(--color-muted, #64748b);
+  max-width: 24rem;
+}
+
+/* ===== Error state ===== */
+/* was: max-w-2xl mx-auto mt-10 p-6 rounded-2xl
+   bg-traffic-high/10 border-2 border-traffic-high/30 text-center */
+.analysis-error {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  border-radius: var(--radius-2xl, 16px);
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  text-align: center;
+}
+
+/* was: size-14 text-traffic-high mx-auto mb-4 */
+.analysis-error-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--color-traffic-high, #ef4444);
+  margin: 0 auto 1rem;
+}
+
+.analysis-error-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+/* was: text-traffic-high/90 text-lg mb-6 */
+.analysis-error-message {
+  color: rgba(239, 68, 68, 0.9);
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+}
+
+/* was: btn-primary bg-background border border-border
+   text-foreground hover:bg-card */
+.analysis-error-retry {
+  background-color: var(--color-background, #040710);
+  border: 1px solid var(--color-border, #1e293b);
+  color: var(--color-foreground, #e2e8f0);
+}
+
+.analysis-error-retry:hover {
+  background-color: var(--color-card, #0a0f1e);
+}
+
+.analysis-error-retry-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ===== Result state ===== */
+/* was: space-y-8 */
+.analysis-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 80%;
+  margin: 0px auto;
+}
+
+/* was: flex items-center justify-between */
+.analysis-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analysis-result-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* was: btn-primary bg-card hover:bg-card-hover text-muted
+   text-sm px-4 py-2 */
+.analysis-result-new {
+  background-color: var(--color-card, #0a0f1e);
+  color: var(--color-muted, #64748b);
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+.analysis-result-new:hover {
+  background-color: var(--color-card-hover, #11182a);
+}
+
+.analysis-result-new-icon {
+  width: 1rem;
+  height: 1rem;
+}

@@ -1,0 +1,229 @@
+/* ===================================
+   HISTORY PAGE
+=================================== */
+
+/* was: space-y-8 */
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* was: pb-6 border-b border-border flex items-center
+   justify-between gap-4 */
+.history-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.history-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+}
+
+.history-subtitle {
+  color: var(--color-muted, #64748b);
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+}
+
+/* was: flex items-center gap-3 */
+.history-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* was: relative */
+.history-search-wrapper {
+  position: relative;
+}
+
+/* was: absolute left-3.5 top-1/2 -translate-y-1/2 size-5 text-muted */
+.history-search-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-muted, #64748b);
+  pointer-events: none;
+}
+
+/* was: bg-card border border-border rounded-xl pl-11 pr-4 py-2.5
+   w-72 text-foreground placeholder:text-muted focus:ring-1
+   focus:ring-primary focus:border-primary outline-none */
+.history-search-input {
+  background-color: var(--color-card, #0a0f1e);
+  border: 1px solid var(--color-border, #1e293b);
+  border-radius: var(--radius-xl, 12px);
+  padding: 0.625rem 1rem 0.625rem 2.75rem;
+  width: 18rem;
+  color: var(--color-foreground, #e2e8f0);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.history-search-input::placeholder {
+  color: var(--color-muted, #64748b);
+}
+
+.history-search-input:focus {
+  border-color: var(--color-primary, #1fd655);
+  box-shadow: 0 0 0 1px var(--color-primary, #1fd655);
+}
+
+/* was: p-3 rounded-xl bg-card border border-border text-muted
+   hover:text-white hover:border-border/80 */
+.history-filter-button {
+  padding: 0.75rem;
+  border-radius: var(--radius-xl, 12px);
+  background-color: var(--color-card, #0a0f1e);
+  border: 1px solid var(--color-border, #1e293b);
+  color: var(--color-muted, #64748b);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.history-filter-button:hover {
+  color: #ffffff;
+  border-color: rgba(30, 41, 59, 0.8);
+}
+
+.history-filter-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ===== Table ===== */
+/* was: dashboard-card p-2 overflow-x-auto */
+.history-table-card {
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+/* was: w-full text-sm text-left */
+.history-table {
+  width: 100%;
+  font-size: 0.875rem;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+/* was: text-xs text-muted uppercase tracking-wider border-b border-border */
+.history-table-head {
+  font-size: 0.75rem;
+  color: var(--color-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--color-border, #1e293b);
+}
+
+/* was: px-6 py-4 */
+.history-th {
+  padding: 1rem 1.5rem;
+}
+
+.history-th-center {
+  text-align: center;
+}
+
+.history-th-right {
+  text-align: right;
+}
+
+/* was: border-b border-border/50 last:border-0
+   hover:bg-card-hover/50 transition-colors */
+.history-row {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+  transition: background-color 0.2s ease;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-row:hover {
+  background-color: rgba(17, 24, 42, 0.5);
+}
+
+/* was: px-6 py-5 (base cell padding) */
+.history-td {
+  padding: 1.25rem 1.5rem;
+}
+
+/* was: font-mono text-primary font-medium */
+.history-td-id {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  color: var(--color-primary, #1fd655);
+  font-weight: 500;
+}
+
+/* was: text-foreground/90 flex items-center gap-2 */
+.history-td-date {
+  color: rgba(226, 232, 240, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* was: size-4 text-muted (shared by VehIcon + CalendarDays) */
+.history-veh-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-muted, #64748b);
+  flex-shrink: 0;
+}
+
+/* was: flex items-center gap-4 text-foreground */
+.history-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-foreground, #e2e8f0);
+}
+
+/* was: flex items-center gap-1.5 */
+.history-breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* was: text-center font-bold text-lg text-white */
+.history-td-total {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #ffffff;
+}
+
+.history-td-badge {
+  text-align: right;
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 640px) {
+  .history-controls {
+    width: 100%;
+  }
+
+  .history-search-input {
+    width: 100%;
+  }
+}

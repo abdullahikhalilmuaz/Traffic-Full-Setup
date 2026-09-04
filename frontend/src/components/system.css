@@ -1,0 +1,249 @@
+/* ===================================
+   SYSTEM STATUS PAGE
+=================================== */
+
+/* was: space-y-8 */
+.system-status-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+
+/* was: pb-6 border-b border-border */
+.system-status-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border, #1e293b);
+}
+
+/* was: text-4xl font-extrabold text-white tracking-tighter
+   flex items-center gap-3 */
+.system-status-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.system-status-title-icon {
+  color: var(--color-primary, #1fd655);
+}
+
+.system-status-subtitle {
+  color: var(--color-muted, #64748b);
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+}
+
+/* was: grid grid-cols-1 md:grid-cols-2 gap-6 */
+.system-status-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .system-status-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Status card ===== */
+/* was: dashboard-card border-l-4 group (borderLeftColor set inline) */
+.status-card {
+  border-left-width: 4px;
+  border-left-style: solid;
+}
+
+/* was: flex items-start justify-between gap-4 */
+.status-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* was: flex items-center gap-4 */
+.status-card-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* was: p-3 rounded-xl border + conditional accent/traffic-high colors */
+.status-card-icon-wrapper {
+  padding: 0.75rem;
+  border-radius: var(--radius-xl, 12px);
+  border: 1px solid;
+}
+
+.status-card-icon-online {
+  background-color: rgba(31, 214, 85, 0.1);
+  border-color: rgba(31, 214, 85, 0.2);
+  color: var(--color-primary, #1fd655);
+}
+
+.status-card-icon-offline {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--color-traffic-high, #ef4444);
+}
+
+.status-card-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.status-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+}
+
+.status-card-status {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-card-status-online {
+  color: var(--color-primary, #1fd655);
+}
+
+.status-card-status-offline {
+  color: var(--color-traffic-high, #ef4444);
+}
+
+/* was: size-3 rounded-full + conditional bg + animate-pulse */
+.status-card-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.status-card-dot-online {
+  background-color: var(--color-primary, #1fd655);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.status-card-dot-offline {
+  background-color: var(--color-traffic-high, #ef4444);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* was: text-muted text-sm mt-5 pt-5 border-t border-border */
+.status-card-details {
+  color: var(--color-muted, #64748b);
+  font-size: 0.875rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border, #1e293b);
+}
+
+/* ===== Bottom section ===== */
+/* was: grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10 */
+.system-status-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .system-status-bottom-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .system-status-info-card {
+    grid-column: span 2;
+  }
+}
+
+.system-status-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+/* was: space-y-4 */
+.system-status-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* was: flex items-center justify-between p-4 bg-card-hover
+   rounded-xl border border-border */
+.system-status-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--color-card-hover, #11182a);
+  border-radius: var(--radius-xl, 12px);
+  border: 1px solid var(--color-border, #1e293b);
+}
+
+.system-status-info-name {
+  color: var(--color-muted, #64748b);
+  font-weight: 500;
+}
+
+.system-status-info-value {
+  color: var(--color-foreground, #e2e8f0);
+  font-weight: 600;
+}
+
+/* was: dashboard-card flex flex-col items-center
+   justify-center text-center */
+.system-status-sync-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* was: size-12 text-muted mb-4 */
+.system-status-sync-icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-muted, #64748b);
+  margin-bottom: 1rem;
+}
+
+.system-status-sync-label {
+  font-size: 0.875rem;
+  color: var(--color-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.system-status-sync-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.25rem;
+}
+
+.system-status-sync-note {
+  font-size: 0.75rem;
+  color: var(--color-muted, #64748b);
+  margin-top: 0.25rem;
+}
