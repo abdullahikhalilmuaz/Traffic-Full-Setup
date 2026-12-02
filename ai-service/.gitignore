@@ -1,0 +1,8 @@
+*.mp4
+ai-service/outputs/
+outputs/
+*.zip
+test/
+write-up/
+__pycache__/
+.venv/
