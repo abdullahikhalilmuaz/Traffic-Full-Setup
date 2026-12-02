@@ -1,3 +1,7 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+dns.setDefaultResultOrder("ipv4first");
+
 const trafficRoutes = require("./routes/trafficRoutes.js");
 const express = require("express");
 const cors = require("cors");
@@ -23,14 +27,6 @@ app.use(
 );
 app.use(express.json());
 
-// ============================================================
-// UPLOAD STORAGE
-// Single disk-based multer instance shared by every route.
-// (Previously there were two multer configs — one diskStorage,
-// one implicitly expecting memoryStorage — which broke the
-// second /detect handler. Only this one now.)
-// ============================================================
-
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     if (!fs.existsSync("uploads")) {
@@ -45,7 +41,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 300 * 1024 * 1024 }, // 300MB, matches Flask side
+  limits: { fileSize: 300 * 1024 * 1024 },
 });
 
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || "http://127.0.0.1:5001";
@@ -97,6 +93,7 @@ app.post("/detect", upload.single("image"), async (req, res) => {
       traffic: {
         level: result.traffic?.level || "LOW",
       },
+      lanes: result.lanes || {},
       resultImage: result.result_image || null,
     });
 
@@ -132,11 +129,6 @@ app.post("/detect", upload.single("image"), async (req, res) => {
 
 // ============================================================
 // VIDEO DETECTION (BACKGROUND JOB)
-// Flask processes video in a background thread and reports
-// progress. Express just proxies the start/status calls.
-// savedVideoJobs tracks which jobs we've already written to
-// Mongo, since the frontend polls status repeatedly and we
-// only want to persist the finished result once.
 // ============================================================
 
 const savedVideoJobs = new Set();
@@ -160,7 +152,7 @@ app.post("/detect-video/start", upload.single("video"), async (req, res) => {
         headers: formData.getHeaders(),
         maxBodyLength: Infinity,
         maxContentLength: Infinity,
-        timeout: 60000, // starting the job should be fast; processing happens in the background
+        timeout: 60000,
       },
     );
 
@@ -261,11 +253,6 @@ app.get("/results/:id", async (req, res) => {
 
 // ============================================================
 // PROXY DETECTED MEDIA (IMAGES + VIDEOS)
-// Flask stores/serves the actual files on its own port (5001).
-// getResultImageUrl / getResultVideoUrl in the frontend build
-// URLs against Express (5000), so Express needs to actually
-// serve something at /outputs/:filename — this streams it
-// straight through from Flask rather than duplicating storage.
 // ============================================================
 
 app.get("/outputs/:filename", async (req, res) => {
